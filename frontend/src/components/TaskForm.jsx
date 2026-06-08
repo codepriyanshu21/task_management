@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { API_BASE_URL } from '../config/api';
 
 const TaskForm = ({ onTaskAdded }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +21,7 @@ const TaskForm = ({ onTaskAdded }) => {
     setError('');
 
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL}/api/tasks`, formData);
+      await axios.post(`${API_BASE_URL}/api/tasks`, formData);
       toast.success('Task created successfully!');
       setFormData({ title: '', description: '', priority: 'medium' });
       setIsOpen(false);

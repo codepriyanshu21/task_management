@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { API_BASE_URL } from '../config/api';
 
 const TaskList = ({ onTaskChange }) => {
   const [tasks, setTasks] = useState([]);
@@ -33,7 +34,7 @@ const TaskList = ({ onTaskChange }) => {
       if (filter !== 'all') params.append('completed', filter === 'completed' ? 'true' : 'false');
       if (priorityFilter !== 'all') params.append('priority', priorityFilter);
 
-      const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/tasks?${params}`);
+      const response = await axios.get(`${API_BASE_URL}/api/tasks?${params}`);
       setTasks(response.data.tasks);
     } catch (error) {
       setError('Failed to fetch tasks');
@@ -54,7 +55,7 @@ const TaskList = ({ onTaskChange }) => {
 
   const handleUpdate = async (taskId) => {
     try {
-      await axios.put(`${import.meta.env.VITE_API_URL}/api/tasks/${taskId}`, editForm);
+      await axios.put(`${API_BASE_URL}/api/tasks/${taskId}`, editForm);
       toast.success("Task updated successfully!");
       setEditingTask(null);
       onTaskChange();
@@ -69,7 +70,7 @@ const TaskList = ({ onTaskChange }) => {
     if (!window.confirm('Are you sure you want to delete this task?')) return;
 
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/api/tasks/${taskId}`);
+      await axios.delete(`${API_BASE_URL}/api/tasks/${taskId}`);
       toast.success("Task deleted successfully!");
       onTaskChange();
     } catch (error) {
@@ -81,7 +82,7 @@ const TaskList = ({ onTaskChange }) => {
   const toggleComplete = async (task) => {
     try {
       const isCompleted = task.status ? task.status === 'completed' : task.completed;
-      await axios.put(`${import.meta.env.VITE_API_URL}/api/tasks/${task._id}`, {
+      await axios.put(`${API_BASE_URL}/api/tasks/${task._id}`, {
         status: isCompleted ? 'pending' : 'completed',
       });
       toast.success("Task status updated!");
